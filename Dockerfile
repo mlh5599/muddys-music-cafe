@@ -12,7 +12,7 @@ COPY server ./server
 COPY --from=web-build /src/server/internal/webui/dist ./server/internal/webui/dist
 RUN cd server && CGO_ENABLED=0 go build -trimpath -o /out/muddys ./cmd/server
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN adduser -D -u 1000 muddys && mkdir -p /data && chown muddys:muddys /data
 COPY --from=server-build /out/muddys /usr/local/bin/muddys
 USER muddys
